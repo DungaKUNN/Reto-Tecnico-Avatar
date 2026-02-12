@@ -1,0 +1,36 @@
+datasource db {
+  provider = "mysql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model usuario {
+  idusuario Int    @id @default(autoincrement())
+  nombre    String
+
+  ordenes   order[]
+}
+
+model order {
+  idcarrito        Int       @id @default(autoincrement())
+  idusuario        Int
+  fechacreacion    DateTime  @default(now())
+  fechaactualizacion DateTime @updatedAt
+  totalcompra      Float
+
+  usuario   usuario @relation(fields: [idusuario], references: [idusuario])
+  items     orderitems[]
+}
+
+model orderitems {
+  iddetalle Int  @id @default(autoincrement())
+  idcarrito Int
+  idproducto Int
+  sku       String
+  precio    Float
+
+  order order @relation(fields: [idcarrito], references: [idcarrito])
+}
+
