@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export interface ExternalProduct {
+export interface ProductoExterno {
   id: number;
   title: string;
   brand: string;
@@ -9,8 +9,8 @@ export interface ExternalProduct {
   discountPercentage: number;
 }
 
-export class ExternalProductService {
-  async getProducts(): Promise<ExternalProduct[]> {
+export class ServicioProductoExterno {
+  async getProducts(): Promise<ProductoExterno[]> {
     const response = await axios.get("https://dummyjson.com/products");
 
     return response.data.products;
